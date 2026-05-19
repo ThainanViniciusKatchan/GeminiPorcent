@@ -1,0 +1,185 @@
+/* styles.css */
+/* Material You Theme for EXCotaGEM Widget */
+
+:root {
+  --ex-bg-color: #ffffff;
+  --ex-text-color: #202124;
+  --ex-text-secondary: #5f6368;
+  --ex-border-color: #dadce0;
+  --ex-hover-color: #f1f3f4;
+  --ex-shadow: 0 4px 6px rgba(0,0,0,0.1), 0 1px 3px rgba(0,0,0,0.08);
+  
+  --ex-bar-bg: #e8eaed;
+  --ex-bar-fill-normal: #1a73e8; /* Azul Google */
+  --ex-bar-fill-warning: #f9ab00; /* Amarelo Google */
+  --ex-bar-fill-critical: #d93025; /* Vermelho Google */
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --ex-bg-color: #1e1f20; /* Darker grey used by Gemini */
+    --ex-text-color: #e3e3e3;
+    --ex-text-secondary: #c4c7c5;
+    --ex-border-color: #444746;
+    --ex-hover-color: #2a2b2f;
+    --ex-shadow: 0 4px 6px rgba(0,0,0,0.3);
+    
+    --ex-bar-bg: #444746;
+    --ex-bar-fill-normal: #a8c7fa; /* Azul claro para tema escuro */
+    --ex-bar-fill-warning: #fde293;
+    --ex-bar-fill-critical: #f28b82;
+  }
+}
+
+/* Base Container Flutuante */
+#excotagem-widget-container {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  width: 300px;
+  background-color: var(--ex-bg-color);
+  color: var(--ex-text-color);
+  border: 1px solid var(--ex-border-color);
+  border-radius: 16px;
+  box-shadow: var(--ex-shadow);
+  font-family: 'Google Sans', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  z-index: 999999;
+  transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+#excotagem-widget-container.collapsed {
+  width: auto;
+  min-width: 160px;
+  height: auto;
+  cursor: pointer;
+}
+
+#excotagem-widget-container.collapsed .excotagem-content {
+  display: none;
+}
+
+/* Header */
+.excotagem-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 16px;
+  background-color: transparent;
+  cursor: pointer;
+  user-select: none;
+  border-bottom: 1px solid transparent;
+  transition: background-color 0.2s;
+}
+
+#excotagem-widget-container:not(.collapsed) .excotagem-header {
+  border-bottom: 1px solid var(--ex-border-color);
+}
+
+.excotagem-header:hover {
+  background-color: var(--ex-hover-color);
+}
+
+.excotagem-title-wrapper {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.excotagem-title {
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: 0.2px;
+}
+
+#excotagem-toggle {
+  background: none;
+  border: none;
+  color: var(--ex-text-secondary);
+  font-size: 12px;
+  cursor: pointer;
+  padding: 4px;
+}
+
+/* Content */
+.excotagem-content {
+  padding: 16px;
+  max-height: 400px;
+  overflow-y: auto;
+}
+
+.excotagem-loading {
+  font-size: 13px;
+  color: var(--ex-text-secondary);
+  text-align: center;
+  padding: 8px 0;
+}
+
+/* Quota Items */
+.excotagem-quota-item {
+  margin-bottom: 16px;
+}
+
+.excotagem-quota-item:last-child {
+  margin-bottom: 0;
+}
+
+.excotagem-quota-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-bottom: 8px;
+}
+
+.excotagem-model-name {
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.excotagem-quota-text {
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--ex-text-secondary);
+}
+
+/* Progress Bar */
+.excotagem-progress-bg {
+  width: 100%;
+  height: 6px;
+  background-color: var(--ex-bar-bg);
+  border-radius: 3px;
+  overflow: hidden;
+  margin-bottom: 4px;
+}
+
+.excotagem-progress-fill {
+  height: 100%;
+  border-radius: 3px;
+  transition: width 0.5s ease-out;
+}
+
+.excotagem-progress-fill.normal { background-color: var(--ex-bar-fill-normal); }
+.excotagem-progress-fill.warning { background-color: var(--ex-bar-fill-warning); }
+.excotagem-progress-fill.critical { background-color: var(--ex-bar-fill-critical); }
+
+/* Footer */
+.excotagem-quota-footer {
+  display: flex;
+  justify-content: space-between;
+  font-size: 11px;
+  color: var(--ex-text-secondary);
+}
+
+/* Custom Scrollbar for Content */
+.excotagem-content::-webkit-scrollbar {
+  width: 6px;
+}
+.excotagem-content::-webkit-scrollbar-track {
+  background: transparent;
+}
+.excotagem-content::-webkit-scrollbar-thumb {
+  background-color: var(--ex-border-color);
+  border-radius: 3px;
+}

@@ -1,0 +1,45 @@
+{
+  "manifest_version": 3,
+  "name": "EXCotaGEM",
+  "version": "1.0.0",
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "excotagem@thainan.dev",
+      "strict_min_version": "109.0"
+    }
+  },
+  "description": "Visualizador de cotas e limites do Gemini em tempo real com interceptação de métricas nativas.",
+  "permissions": [
+    "storage"
+  ],
+  "host_permissions": [
+    "https://gemini.google.com/*"
+  ],
+  "content_scripts": [
+    {
+      "matches": ["https://gemini.google.com/*"],
+      "js": [
+        "scripts/parser.js",
+        "scripts/ui.js",
+        "scripts/observer.js",
+        "scripts/api.js",
+        "scripts/content.js"
+      ],
+      "css": ["styles/styles.css"],
+      "run_at": "document_idle"
+    }
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": ["scripts/interceptor.js"],
+      "matches": ["https://gemini.google.com/*"]
+    }
+  ],
+  "action": {
+    "default_title": "EXCotaGEM"
+  },
+  "icons": {
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  }
+}
