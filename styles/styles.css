@@ -183,3 +183,42 @@
   background-color: var(--ex-border-color);
   border-radius: 3px;
 }
+
+/* Tags de Modelos Disponíveis */
+.excotagem-models-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin-top: 8px;
+}
+
+.excotagem-model-tag {
+  font-size: 10px;
+  padding: 2px 8px;
+  border-radius: 12px;
+  background-color: var(--ex-hover-color);
+  color: var(--ex-text-secondary);
+  border: 1px solid var(--ex-border-color);
+  white-space: nowrap;
+}
+
+/* Badge do Tier da Conta */
+.excotagem-tier-badge {
+  font-size: 11px;
+  font-weight: 500;
+  padding: 4px 10px;
+  border-radius: 8px;
+  background-color: var(--ex-bar-fill-normal);
+  color: var(--ex-bg-color);
+  text-align: center;
+  margin-bottom: 12px;
+  letter-spacing: 0.3px;
+}
+
+/* Info de Reset */
+.excotagem-reset-info {
+  font-size: 11px;
+  color: var(--ex-text-secondary);
+  margin-top: 4px;
+  opacity: 0.8;
+}

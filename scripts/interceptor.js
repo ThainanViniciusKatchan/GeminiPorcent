@@ -3,7 +3,8 @@
 (function() {
   const isRelevant = (url, body, text) => {
     return url.includes('batchexecute') && 
-           (text.includes('otAQ7b') || text.includes('sJBwce') || url.includes('/usage') || (body && body.includes('otAQ7b')));
+           (text.includes('jSf9Qc') || text.includes('otAQ7b') || text.includes('VxUbXb') || 
+            url.includes('/usage') || (body && (body.includes('jSf9Qc') || body.includes('otAQ7b'))));
   };
 
   // Interceptar Fetch

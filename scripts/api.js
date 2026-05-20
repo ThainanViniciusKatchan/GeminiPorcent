@@ -17,13 +17,18 @@ class GeminiAPI {
     
     this.isFetching = true;
     try {
-      // f.req padrão para solicitar o endpoint de usage (otAQ7b ou sJBwce são comuns para quota)
-      const freq = [[["otAQ7b","[]",null,"generic"]]];
+      // f.req padrão para solicitar o endpoint de usage
+      // jSf9Qc retorna os dados de uso real do chat (cota semanal e diária)
+      // otAQ7b retorna configurações de modelos disponíveis
+      const freq = [
+        [["jSf9Qc","[]",null,"generic"]],
+        [["otAQ7b","[]",null,"generic"]]
+      ];
       const body = new URLSearchParams();
       body.append('f.req', JSON.stringify(freq));
       body.append('at', this.token);
       
-      const res = await fetch('https://gemini.google.com/_/BardChatUi/data/batchexecute?rpcids=otAQ7b&source-path=%2Fusage&rt=c', {
+      const res = await fetch('https://gemini.google.com/_/BardChatUi/data/batchexecute?rpcids=jSf9Qc%2CotAQ7b&source-path=%2Fusage&rt=c', {
         method: 'POST',
         headers: {
           'Content-Type': 'application/x-www-form-urlencoded;charset=UTF-8',

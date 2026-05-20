@@ -55,25 +55,50 @@ class GeminiUI {
     }
 
     let html = '';
+
+    // Mostra o tier da conta se disponível
+    const tierInfo = quotas[0]?.tier;
+    if (tierInfo) {
+      html += `<div class="excotagem-tier-badge">${tierInfo}</div>`;
+    }
+
     quotas.forEach(q => {
       // Determina a cor da barra dependendo do uso
       let barColorClass = 'normal';
       if (q.percentage > 85) barColorClass = 'critical';
       else if (q.percentage > 70) barColorClass = 'warning';
 
+      // Lista de modelos disponíveis (se houver)
+      let modelsHtml = '';
+      if (q.models && q.models.length > 0) {
+        modelsHtml = '<div class="excotagem-models-list">';
+        q.models.forEach(m => {
+          modelsHtml += `<span class="excotagem-model-tag">${m.full}</span>`;
+        });
+        modelsHtml += '</div>';
+      }
+
+      // Info de reset (se houver)
+      let resetHtml = '';
+      if (q.resetText) {
+        resetHtml = `<div class="excotagem-reset-info">⏱ ${q.resetText}</div>`;
+      }
+
       html += `
         <div class="excotagem-quota-item">
           <div class="excotagem-quota-header">
             <span class="excotagem-model-name">${q.model}</span>
-            <span class="excotagem-quota-text">${q.used} / ${q.limit}</span>
+            <span class="excotagem-quota-text">${q.percentage}%</span>
           </div>
           <div class="excotagem-progress-bg">
             <div class="excotagem-progress-fill ${barColorClass}" style="width: ${q.percentage}%"></div>
           </div>
           <div class="excotagem-quota-footer">
+            <span>${q.used} / ${q.limit} usados</span>
             <span>${q.remaining} restantes</span>
-            <span>${q.percentage}%</span>
           </div>
+          ${resetHtml}
+          ${modelsHtml}
         </div>
       `;
     });
