@@ -1,4 +1,12 @@
-# EXCotaGEM
+# 
+
+# Gemini Porcent
+
+---
+
+***Atualmente a extensão funciona somente na conta pro, não foi testado no plus ou ultra, na conta free os dados não aparecem***.
+
+___
 
 Extensão (Manifest V3) para exibição em tempo real das cotas e limites de uso do Gemini, diretamente na interface principal (`gemini.google.com`), sem a necessidade de acessar a página `/usage` manualmente.
 
