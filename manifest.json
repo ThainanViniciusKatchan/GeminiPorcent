@@ -4,8 +4,11 @@
   "version": "1.0.0",
   "browser_specific_settings": {
     "gecko": {
-      "id": "excotagem@thainan.dev",
-      "strict_min_version": "109.0"
+      "id": "GeminiPorcent@thainan.dev",
+      "strict_min_version": "109.0",
+      "data_collection_permissions": {
+        "required": ["none"]
+      }
     }
   },
   "description": "Visualizador de cotas e limites do Gemini em tempo real com interceptação de métricas nativas.",
@@ -36,7 +39,7 @@
     }
   ],
   "action": {
-    "default_title": "EXCotaGEM"
+    "default_title": "GeminiPorcent"
   },
   "icons": {
     "48": "icons/icon48.png",

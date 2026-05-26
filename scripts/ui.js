@@ -49,67 +49,104 @@ class GeminiUI {
     const content = document.getElementById('excotagem-content');
     if (!content) return;
     
+    // Limpa o conteúdo
+    while (content.firstChild) {
+      content.removeChild(content.firstChild);
+    }
+    
     if (!quotas || quotas.length === 0) {
-      content.innerHTML = '<div class="excotagem-loading">Nenhuma métrica localizada.</div>';
+      const loading = document.createElement('div');
+      loading.className = 'excotagem-loading';
+      loading.textContent = 'Nenhuma métrica localizada.';
+      content.appendChild(loading);
       return;
     }
-
-    let html = '';
 
     // Mostra o tier da conta se disponível
     const tierInfo = quotas[0]?.tier;
     if (tierInfo) {
-      html += `<div class="excotagem-tier-badge">${tierInfo}</div>`;
+      const tierBadge = document.createElement('div');
+      tierBadge.className = 'excotagem-tier-badge';
+      tierBadge.textContent = tierInfo;
+      content.appendChild(tierBadge);
     }
 
     quotas.forEach(q => {
-      // Determina a cor da barra dependendo do uso
       let barColorClass = 'normal';
       if (q.percentage > 85) barColorClass = 'critical';
       else if (q.percentage > 70) barColorClass = 'warning';
 
-      // Lista de modelos disponíveis (se houver)
-      let modelsHtml = '';
-      if (q.models && q.models.length > 0) {
-        modelsHtml = '<div class="excotagem-models-list">';
-        q.models.forEach(m => {
-          modelsHtml += `<span class="excotagem-model-tag">${m.full}</span>`;
-        });
-        modelsHtml += '</div>';
-      }
+      const item = document.createElement('div');
+      item.className = 'excotagem-quota-item';
 
-      // Info de reset (se houver)
-      let resetHtml = '';
+      const header = document.createElement('div');
+      header.className = 'excotagem-quota-header';
+      
+      const modelName = document.createElement('span');
+      modelName.className = 'excotagem-model-name';
+      modelName.textContent = q.model;
+      
+      const quotaText = document.createElement('span');
+      quotaText.className = 'excotagem-quota-text';
+      quotaText.textContent = `${q.percentage}%`;
+      
+      header.appendChild(modelName);
+      header.appendChild(quotaText);
+      item.appendChild(header);
+
+      const progressBg = document.createElement('div');
+      progressBg.className = 'excotagem-progress-bg';
+      
+      const progressFill = document.createElement('div');
+      progressFill.className = `excotagem-progress-fill ${barColorClass}`;
+      progressFill.style.width = `${q.percentage}%`;
+      
+      progressBg.appendChild(progressFill);
+      item.appendChild(progressBg);
+
+      const footer = document.createElement('div');
+      footer.className = 'excotagem-quota-footer';
+      
+      const usedSpan = document.createElement('span');
+      usedSpan.textContent = `${q.used} / ${q.limit} usados`;
+      
+      const remainingSpan = document.createElement('span');
+      remainingSpan.textContent = `${q.remaining} restantes`;
+      
+      footer.appendChild(usedSpan);
+      footer.appendChild(remainingSpan);
+      item.appendChild(footer);
+
       if (q.resetText) {
-        resetHtml = `<div class="excotagem-reset-info">⏱ ${q.resetText}</div>`;
+        const resetInfo = document.createElement('div');
+        resetInfo.className = 'excotagem-reset-info';
+        resetInfo.textContent = `⏱ ${q.resetText}`;
+        item.appendChild(resetInfo);
       }
 
-      html += `
-        <div class="excotagem-quota-item">
-          <div class="excotagem-quota-header">
-            <span class="excotagem-model-name">${q.model}</span>
-            <span class="excotagem-quota-text">${q.percentage}%</span>
-          </div>
-          <div class="excotagem-progress-bg">
-            <div class="excotagem-progress-fill ${barColorClass}" style="width: ${q.percentage}%"></div>
-          </div>
-          <div class="excotagem-quota-footer">
-            <span>${q.used} / ${q.limit} usados</span>
-            <span>${q.remaining} restantes</span>
-          </div>
-          ${resetHtml}
-          ${modelsHtml}
-        </div>
-      `;
+      if (q.models && q.models.length > 0) {
+        const modelsList = document.createElement('div');
+        modelsList.className = 'excotagem-models-list';
+        q.models.forEach(m => {
+          const modelTag = document.createElement('span');
+          modelTag.className = 'excotagem-model-tag';
+          modelTag.textContent = m.full;
+          modelsList.appendChild(modelTag);
+        });
+        item.appendChild(modelsList);
+      }
+
+      content.appendChild(item);
     });
 
-    content.innerHTML = html;
-    
     // Se recebeu os dados, e está aguardando, expande automaticamente a primeira vez
     const container = document.getElementById(this.containerId);
     if (container && container.classList.contains('collapsed') && !this.hasAutoExpanded) {
       container.classList.remove('collapsed');
-      document.getElementById('excotagem-toggle').innerText = '▼';
+      const toggleBtn = document.getElementById('excotagem-toggle');
+      if (toggleBtn) {
+        toggleBtn.innerText = '▼';
+      }
       this.hasAutoExpanded = true;
     }
   }

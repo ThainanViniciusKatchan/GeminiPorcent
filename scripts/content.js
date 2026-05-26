@@ -7,6 +7,8 @@ class AppController {
     this.api = new GeminiAPI();
     this.observer = new SPAObserver(this.ui);
     this.lastQuotaUpdate = 0;
+    this.pollingInterval = null;
+    this.POLLING_DELAY_MS = 10000; // 10 segundos entre cada atualização
   }
 
   init() {
@@ -18,7 +20,7 @@ class AppController {
   injectInterceptor() {
     const script = document.createElement('script');
     script.src = chrome.runtime.getURL('scripts/interceptor.js');
-    script.onload = function() {
+    script.onload = function () {
       this.remove(); // Limpa o DOM após injetar
     };
     (document.head || document.documentElement).appendChild(script);
@@ -34,19 +36,27 @@ class AppController {
 
       if (data.type === 'EXCOTAGEM_TOKEN') {
         this.api.setToken(data.payload);
-        
-        // Se após 3 segundos não interceptamos dados organicamente, fazemos o fetch nós mesmos
-        setTimeout(() => {
-          if (Date.now() - this.lastQuotaUpdate > 10000) {
-            this.forceFetchQuota();
-          }
-        }, 3000);
+
+        // Busca os dados imediatamente ao receber o token
+        this.forceFetchQuota();
+
+        // Inicia o polling periódico para atualização em tempo real
+        this.startPolling();
       }
 
       if (data.type === 'EXCOTAGEM_INTERCEPTED') {
         this.processPayload(data.payload);
       }
     });
+  }
+
+  startPolling() {
+    // Evita criar múltiplos intervalos
+    if (this.pollingInterval) return;
+
+    this.pollingInterval = setInterval(() => {
+      this.forceFetchQuota();
+    }, this.POLLING_DELAY_MS);
   }
 
   async forceFetchQuota() {
@@ -58,7 +68,7 @@ class AppController {
 
   processPayload(payloadText) {
     const quotas = GeminiParser.parseBatchExecute(payloadText);
-    
+
     if (quotas && quotas.length > 0) {
       this.lastQuotaUpdate = Date.now();
       this.ui.renderData(quotas);
