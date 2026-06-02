@@ -2,7 +2,9 @@
 
 # Gemini Porcent
 
----
+<img title="" src="file:///C:/Users/Thainan/Desktop/GeminiPorcent/icons/icon128.png" alt="icon128.png" data-align="left" width="189">
+
+____
 
 ***Atualmente a extensão funciona somente na conta pro, não foi testado no plus ou ultra, na conta free os dados não aparecem***.
 
